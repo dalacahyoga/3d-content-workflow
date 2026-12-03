@@ -110,6 +110,7 @@ export function askAssistant({ chatId, message, page, signal, ideaId }: { chatId
   // --setting-sources project: abaikan izin global owner (~/.claude/settings.json mengizinkan Write/Edit/Bash).
   const args = ['-p', '--output-format', 'stream-json', '--verbose', '--include-partial-messages', '--strict-mcp-config', '--disable-slash-commands', '--model', model, '--effort', effort, '--setting-sources', 'project', '--permission-mode', 'default', '--permission-prompts', 'none', '--append-system-prompt', SYSTEM, '--tools', ...TOOLS, '--disallowedTools', ...DENY];
   if (chat.session) args.push('--resume', chat.session);
+  const resumedFrom = chat.session; // biaya --resume kumulatif → recordUsage menghitung selisihnya
 
   const enc = new TextEncoder();
   return new ReadableStream<Uint8Array>({
@@ -174,7 +175,7 @@ export function askAssistant({ chatId, message, page, signal, ideaId }: { chatId
             if (ev.session_id) chat.session = ev.session_id;
             if (ev.is_error || ev.subtype !== 'success') err = String(ev.result ?? ev.subtype ?? 'gagal').slice(0, 300);
             // Asisten bukan milik satu video → tercatat tanpa `video` (hanya muncul di total keseluruhan).
-            recordUsage({ agent: 'asisten', ok: !err, ...usageFromResult(ev) });
+            recordUsage({ agent: 'asisten', ok: !err, ...usageFromResult(ev), resumedFrom });
           }
         }
       });

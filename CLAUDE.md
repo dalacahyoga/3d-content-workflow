@@ -47,7 +47,7 @@ Butuh: Node 20+, ffmpeg (Homebrew; tanpa libass → subtitle dirender sebagai PN
 - **Gaya video** (`lib/gaya.ts`): `state.json` `gaya: "kartun" | "realistis"`. **Template tidak menyertakan tokoh**: buat komponennya di `remotion/src/library/`, catat di `library/README.md` + SCENE_GUIDE "Gaya video"; sebelum ada, agent membuat shot tanpa orang. Agent membedakan contoh per gaya.
 - **Adegan manual** (`state.json` `adeganManual: true`): tombol agent storyboard/adegan dikunci (`assertAgentAllowed`).
 - **Tahan koneksi putus** (`lib/net.ts`): `claudeJson` mengirim ulang; Scene Builder `--resume` (maks 3x); tombol **Lanjutkan** (`continue-scenes`).
-- **Biaya Claude** (`lib/usage.ts`): tiap panggilan agent dicatat di `data/biaya.jsonl` (estimasi). Panggilan agent baru wajib diberi `track` / `agent`.
+- **Pemakaian Claude** (`lib/usage.ts`): tiap panggilan agent dicatat di `data/biaya.jsonl` (token + estimasi dolar setara API). `total_cost_usd` panggilan `--resume` (revisi/lanjutkan adegan, retry koneksi, Asisten) itu kumulatif per sesi: `recordUsage` menyimpan `session` + `costCum` dan mencatat selisihnya (beri `resumedFrom`). Panggilan agent baru wajib diberi `track` / `agent`.
 - **Revisi adegan per shot**: catatan per kartu shot + catatan umum, satu job. Job sukses menghapus `output/clips/<shot>/` shot yang direvisi (`invalidateClips`).
 - **Asisten** (`lib/assistant.ts`): tanya-jawab, **hanya baca** (`--tools Read Grep Glob`, `.env` ditolak).
 - Aturan untuk agent ditaruh di `docs/konten/panduan.md` dan `remotion/SCENE_GUIDE.md`, bukan di skill.

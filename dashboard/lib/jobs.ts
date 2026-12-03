@@ -213,7 +213,7 @@ export function startClaudeJob(id: string, name: string, prompt: string, opts: C
             }
             log.write(`\n— selesai: ${ev.subtype}, ${ev.num_turns ?? '?'} langkah, estimasi pemakaian $${Number(ev.total_cost_usd ?? 0).toFixed(2)} —\n`);
             // Setiap percobaan dicatat terpisah (termasuk yang putus koneksi), supaya total biaya video lengkap.
-            recordUsage({ video: id, agent: opts.agent ?? name, job: name, ok, ...usageFromResult(ev) });
+            recordUsage({ video: id, agent: opts.agent ?? name, job: name, ok, ...usageFromResult(ev), resumedFrom: resume });
           }
         } catch {
           log.write(line.slice(0, 300) + '\n');

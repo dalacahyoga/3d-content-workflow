@@ -763,7 +763,7 @@ export function UsageCard({ u }: { u: Detail['usage'] }) {
   if (!u.total.calls)
     return (
       <Card className="flex flex-wrap items-center gap-2 text-sm">
-        <b>Biaya Claude</b>
+        <b>Pemakaian Claude</b>
         <Badge>-</Badge>
         {u.note && <span className="text-xs text-muted">{u.note}</span>}
       </Card>
@@ -774,21 +774,21 @@ export function UsageCard({ u }: { u: Detail['usage'] }) {
       {u.note && <p className="mb-2 text-xs text-warn">{u.note}</p>}
       <details>
         <summary className="flex cursor-pointer items-center gap-2">
-          <b>Biaya Claude</b>
-          <Badge tone="accent">{usd(u.total.costUsd)}</Badge>
-          <span className="text-xs text-muted">{tok(allTok(u.total))} token · {u.total.calls} panggilan</span>
-          <span className="ml-auto text-xs text-muted">estimasi setara API (langganan, bukan tagihan)</span>
+          <b>Pemakaian Claude</b>
+          <Badge tone="accent">{tok(allTok(u.total))} token</Badge>
+          <span className="text-xs text-muted">{tok(u.total.output)} output · {tok(u.total.cacheRead)} konteks · {u.total.calls} panggilan</span>
+          <span className="ml-auto text-xs text-muted">≈ {usd(u.total.costUsd)} kalau lewat API (bukan tagihan langganan)</span>
         </summary>
         <div className="mt-3 space-y-3">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="text-muted">
-                <tr><th className="py-1 pr-3 font-medium">Agent</th><th className="pr-3 font-medium">Panggilan</th><th className="pr-3 font-medium">Output</th><th className="pr-3 font-medium">Konteks (cache baca)</th><th className="pr-3 font-medium">Cache tulis</th><th className="font-medium">Estimasi</th></tr>
+                <tr><th className="py-1 pr-3 font-medium">Agent</th><th className="pr-3 font-medium">Panggilan</th><th className="pr-3 font-medium">Output</th><th className="pr-3 font-medium">Konteks (cache baca)</th><th className="pr-3 font-medium">Cache tulis</th><th className="pr-3 font-medium">Total token</th><th className="font-medium">≈ API</th></tr>
               </thead>
               <tbody>
                 {Object.entries(u.byAgent).map(([a, s]) => (
                   <tr key={a} className="border-t border-line">
-                    <td className="py-1 pr-3">{agentName(a)}</td><td className="pr-3">{s.calls}</td><td className="pr-3">{tok(s.output)}</td><td className="pr-3">{tok(s.cacheRead)}</td><td className="pr-3">{tok(s.cacheWrite)}</td><td>{usd(s.costUsd)}</td>
+                    <td className="py-1 pr-3">{agentName(a)}</td><td className="pr-3">{s.calls}</td><td className="pr-3">{tok(s.output)}</td><td className="pr-3">{tok(s.cacheRead)}</td><td className="pr-3">{tok(s.cacheWrite)}</td><td className="pr-3 text-text">{tok(allTok(s))}</td><td>{usd(s.costUsd)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -801,7 +801,7 @@ export function UsageCard({ u }: { u: Detail['usage'] }) {
                 <span className="text-text">{e.job ? jobLabel(e.job) : agentName(e.agent)}</span>
                 {!e.ok && <Badge tone="err">gagal</Badge>}
                 {e.turns !== undefined && <span>{e.turns} langkah</span>}
-                <span className="ml-auto">{tok(e.output)} output · {tok(e.cacheRead)} konteks · {usd(e.costUsd)}</span>
+                <span className="ml-auto">{tok(e.output)} output · {tok(e.cacheRead)} konteks · ≈ {usd(e.costUsd)}</span>
               </div>
             ))}
           </div>

@@ -1,5 +1,5 @@
 // Catatan pemakaian Claude per panggilan agent: data/biaya.jsonl (satu baris per panggilan, tidak ikut terhapus bersama output/).
-// Biaya = estimasi setara harga API dari Claude Code (`total_cost_usd`); dashboard memakai login langganan, jadi
+// Biaya = estimasi setara harga API dari Claude Code (`total_cost_usd`, dipisah per panggilan untuk sesi --resume); dashboard memakai login langganan, jadi
 // tidak ditagih per panggilan: angka ini untuk membandingkan & mengukur, bukan tagihan.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +23,10 @@ export type UsageEntry = {
   cacheWrite: number;
   cacheRead: number;
   turns?: number;
+  /** id sesi Claude Code (dipakai untuk menghitung selisih biaya panggilan yang melanjutkan sesi) */
+  session?: string;
+  /** `total_cost_usd` mentah dari Claude: pada panggilan --resume nilainya KUMULATIF seluruh sesi */
+  costCum?: number;
 };
 
 /** Ambil angka pemakaian dari JSON hasil `claude -p` (output json / event result stream-json). */
@@ -37,13 +41,35 @@ export function usageFromResult(res: Record<string, unknown>) {
     cacheRead: u.cache_read_input_tokens ?? 0,
     turns: typeof res.num_turns === 'number' ? res.num_turns : undefined,
     model: models.join(',') || undefined,
+    session: typeof res.session_id === 'string' ? res.session_id : undefined,
   };
 }
 
-export function recordUsage(e: Omit<UsageEntry, 'at'>) {
+/** Kira-kira biaya dari token (harga Opus per juta: input 5, output 25, cache tulis 6,25, cache baca 0,5; dikalibrasi
+ *  ÷0,85 terhadap angka Claude yang ±15–20% lebih tinggi). Hanya cadangan kalau biaya kumulatif tidak bisa dipisah. */
+export function costFromTokens(e: Pick<UsageEntry, 'input' | 'output' | 'cacheWrite' | 'cacheRead'>) {
+  return (e.input * 5 + e.output * 25 + e.cacheWrite * 6.25 + e.cacheRead * 0.5) / 1e6 / 0.85;
+}
+
+/**
+ * Catat satu panggilan. `total_cost_usd` dari `claude -p --resume` = biaya KUMULATIF seluruh sesi (token tetap per
+ * panggilan), jadi biaya panggilan = selisih dengan catatan terakhir sesi yang sama. Kalau sesi dilanjutkan tapi
+ * catatan sebelumnya tidak ada (sesi lama sebelum perbaikan 3 Des 2026) → taksiran dari token.
+ */
+export function recordUsage(e: Omit<UsageEntry, 'at' | 'costCum'> & { resumedFrom?: string }) {
   try {
+    const { resumedFrom, ...rest } = e;
+    const cum = rest.costUsd;
+    let cost = cum;
+    if (resumedFrom || rest.session) {
+      const ids = new Set([resumedFrom, rest.session].filter(Boolean));
+      const prev = readUsage().reverse().find((x) => x.session && ids.has(x.session));
+      const prevCum = prev ? (prev.costCum ?? prev.costUsd) : undefined;
+      if (prevCum !== undefined && cum >= prevCum) cost = cum - prevCum;
+      else if (prevCum === undefined && resumedFrom) cost = Math.min(cum, costFromTokens(rest));
+    }
     fs.mkdirSync(path.dirname(FILE), { recursive: true });
-    fs.appendFileSync(FILE, JSON.stringify({ at: wib(), ...e }) + '\n');
+    fs.appendFileSync(FILE, JSON.stringify({ at: wib(), ...rest, costUsd: cost, costCum: cum }) + '\n');
   } catch (err) {
     console.warn('[biaya] gagal mencatat pemakaian:', err);
   }
@@ -87,7 +113,7 @@ export function videoUsage(id: string, createdAt = '') {
   const note = !before
     ? entries.length ? undefined : 'Belum ada panggilan agent untuk video ini.'
     : entries.length
-      ? 'Sebagian tidak tercatat: video dibuat sebelum pencatatan biaya. Yang tampil hanya job yang terekam di log; Script & Storyboard tidak tercatat.'
-      : 'Tidak tercatat: video dibuat sebelum pencatatan biaya dimulai.';
+      ? 'Sebagian tidak tercatat: video dibuat sebelum pencatatan biaya (23 Nov 2026). Yang tampil hanya job yang terekam di log; Script & Storyboard tidak tercatat.'
+      : 'Tidak tercatat: video dibuat sebelum pencatatan biaya dimulai (23 Nov 2026).';
   return { total, byAgent, entries: entries.reverse(), note };
 }
