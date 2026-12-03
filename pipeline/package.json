@@ -1,0 +1,28 @@
+{
+  "name": "mediaworkflow-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Pipeline produksi video: voice over → animasi Remotion → render final (ffmpeg)",
+  "scripts": {
+    "voices": "node scripts/voices.mjs",
+    "tts": "node scripts/tts.mjs",
+    "import-vo": "node scripts/import-vo.mjs",
+    "sfx": "node scripts/sfx.mjs",
+    "motion": "node scripts/motion.mjs",
+    "assemble": "node scripts/assemble.mjs",
+    "review": "node scripts/review.mjs",
+    "polyhaven": "node scripts/polyhaven.mjs",
+    "still": "node scripts/still.mjs",
+    "find-asset": "node scripts/find-asset.mjs",
+    "sound": "node scripts/sound.mjs",
+    "bake": "node scripts/bake.mjs",
+    "cover": "node scripts/cover.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.0",
+    "msedge-tts": "^2.1.1"
+  }
+}

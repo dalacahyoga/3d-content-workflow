@@ -1,0 +1,17 @@
+/* Konten markdown (halaman Dokumentasi) */
+.doc { line-height: 1.7; font-size: 15px; }
+.doc h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 0.75rem; }
+.doc h2 { font-size: 1.2rem; font-weight: 600; margin: 1.8rem 0 0.6rem; padding-top: 0.4rem; border-top: 1px solid var(--line); }
+.doc h3 { font-size: 1.02rem; font-weight: 600; margin: 1.3rem 0 0.4rem; }
+.doc p, .doc ul, .doc ol, .doc table, .doc pre, .doc blockquote { margin: 0.6rem 0; }
+.doc ul { list-style: disc; padding-left: 1.3rem; }
+.doc ol { list-style: decimal; padding-left: 1.3rem; }
+.doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.doc code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; font-size: 0.88em; }
+.doc pre { background: var(--code-bg); color: #cbd5e1; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+.doc pre code { background: none; border: 0; padding: 0; }
+.doc table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
+.doc th, .doc td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.doc th { background: var(--panel-2); }
+.doc blockquote { border-left: 3px solid var(--accent); padding-left: 12px; color: var(--muted); }
+.doc input[type="checkbox"] { width: auto; margin-right: 6px; }

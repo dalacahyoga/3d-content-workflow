@@ -1,0 +1,97 @@
+{
+  "_info": "Etalase halaman Aset → tab 'Karakter & set'. Tiap item dirender jadi klip pendek (assets/previews/showcase/<id>.mp4 + .jpg) oleh `npm run previews`. Bukan daftar adegan untuk agent (itu catalog.json).",
+  "items": [
+    {
+      "id": "ruangan-kamar",
+      "group": "ruangan",
+      "title": "Kamar",
+      "subtitle": "Lantai kayu, jendela",
+      "comp": "RuanganDemo",
+      "props": {
+        "ruang": "kamar"
+      },
+      "usage": "<Cinematic latar=\"ruangan\" ruangan={{ ruang: 'kamar' }} hdri={HDRI['kamar']}>"
+    },
+    {
+      "id": "ruangan-dapur",
+      "group": "ruangan",
+      "title": "Dapur",
+      "subtitle": "Ubin basah, konter",
+      "comp": "RuanganDemo",
+      "props": {
+        "ruang": "dapur"
+      },
+      "usage": "<Cinematic latar=\"ruangan\" ruangan={{ ruang: 'dapur' }} hdri={HDRI['dapur']}>"
+    },
+    {
+      "id": "ruangan-kamar-mandi",
+      "group": "ruangan",
+      "title": "Kamar mandi",
+      "subtitle": "Keramik, ruang basah",
+      "comp": "RuanganDemo",
+      "props": {
+        "ruang": "kamar-mandi"
+      },
+      "usage": "<Cinematic latar=\"ruangan\" ruangan={{ ruang: 'kamar-mandi' }} hdri={HDRI['kamar-mandi']}>"
+    },
+    {
+      "id": "ruangan-ruang-tamu",
+      "group": "ruangan",
+      "title": "Ruang tamu",
+      "subtitle": "Lantai kayu, dinding krem",
+      "comp": "RuanganDemo",
+      "props": {
+        "ruang": "ruang-tamu"
+      },
+      "usage": "<Cinematic latar=\"ruangan\" ruangan={{ ruang: 'ruang-tamu' }} hdri={HDRI['ruang-tamu']}>"
+    },
+    {
+      "id": "latar-siang-kota",
+      "group": "latar",
+      "title": "Siang · kota",
+      "subtitle": "Latar luar",
+      "comp": "LatarDemo",
+      "props": {
+        "latar": "siang",
+        "cakrawala": "kota"
+      },
+      "usage": "<Cinematic latar=\"siang\" cakrawala=\"kota\" tanah=\"aspal\">"
+    },
+    {
+      "id": "latar-senja-bukit",
+      "group": "latar",
+      "title": "Senja · bukit",
+      "subtitle": "Latar luar",
+      "comp": "LatarDemo",
+      "props": {
+        "latar": "senja",
+        "cakrawala": "bukit"
+      },
+      "usage": "<Cinematic latar=\"senja\" cakrawala=\"bukit\">"
+    },
+    {
+      "id": "latar-malam-kota",
+      "group": "latar",
+      "title": "Malam · kota",
+      "subtitle": "Latar luar",
+      "comp": "LatarDemo",
+      "props": {
+        "latar": "malam",
+        "cakrawala": "kota"
+      },
+      "usage": "<Cinematic latar=\"malam\" cakrawala=\"kota\">"
+    },
+    {
+      "id": "latar-hujan-hutan",
+      "group": "latar",
+      "title": "Hujan · hutan",
+      "subtitle": "Latar luar",
+      "comp": "LatarDemo",
+      "props": {
+        "latar": "hujan",
+        "cakrawala": "hutan"
+      },
+      "usage": "<Cinematic latar=\"hujan\" cakrawala=\"hutan\">"
+    }
+  ]
+}

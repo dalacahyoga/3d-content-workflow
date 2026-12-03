@@ -1,0 +1,174 @@
+[
+  {
+    "id": "wooden_bowl_01",
+    "type": "model",
+    "source": "https://polyhaven.com/a/wooden_bowl_01",
+    "license": "CC0"
+  },
+  {
+    "id": "wooden_spoon",
+    "type": "model",
+    "source": "https://polyhaven.com/a/wooden_spoon",
+    "license": "CC0"
+  },
+  {
+    "id": "wooden_cutting_board",
+    "type": "model",
+    "source": "https://polyhaven.com/a/wooden_cutting_board",
+    "license": "CC0"
+  },
+  {
+    "id": "brown_photostudio_02",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/brown_photostudio_02",
+    "license": "CC0"
+  },
+  {
+    "id": "blocky_photo_studio",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/blocky_photo_studio",
+    "license": "CC0"
+  },
+  {
+    "id": "kenney-city-kit-suburban",
+    "type": "model",
+    "source": "https://kenney.nl/assets/city-kit-suburban",
+    "license": "CC0",
+    "author": "Kenney (kenney.nl)",
+    "path": "library/kenney/city-kit-suburban/"
+  },
+  {
+    "id": "kenney-city-kit-commercial",
+    "type": "model",
+    "source": "https://kenney.nl/assets/city-kit-commercial",
+    "license": "CC0",
+    "author": "Kenney (kenney.nl)",
+    "path": "library/kenney/city-kit-commercial/"
+  },
+  {
+    "id": "kenney-city-kit-roads",
+    "type": "model",
+    "source": "https://kenney.nl/assets/city-kit-roads",
+    "license": "CC0",
+    "author": "Kenney (kenney.nl)",
+    "path": "library/kenney/city-kit-roads/"
+  },
+  {
+    "id": "kenney-car-kit",
+    "type": "model",
+    "source": "https://kenney.nl/assets/car-kit",
+    "license": "CC0",
+    "author": "Kenney (kenney.nl)",
+    "path": "library/kenney/car-kit/"
+  },
+  {
+    "id": "kenney-furniture-kit",
+    "type": "model",
+    "source": "https://kenney.nl/assets/furniture-kit",
+    "license": "CC0",
+    "author": "Kenney (kenney.nl)",
+    "path": "library/kenney/furniture-kit/"
+  },
+  {
+    "id": "kenney-nature-kit",
+    "type": "model",
+    "source": "https://kenney.nl/assets/nature-kit",
+    "license": "CC0",
+    "author": "Kenney (kenney.nl)",
+    "path": "library/kenney/nature-kit/"
+  },
+  {
+    "id": "kenney-factory-kit",
+    "type": "model",
+    "source": "https://kenney.nl/assets/factory-kit",
+    "license": "CC0",
+    "author": "Kenney (kenney.nl)",
+    "path": "library/kenney/factory-kit/"
+  },
+  {
+    "id": "font-poppins",
+    "type": "font",
+    "path": "fonts/",
+    "source": "https://fonts.google.com/specimen/Poppins",
+    "license": "SIL Open Font License 1.1 (OFL)",
+    "author": "The Poppins Project Authors (Indian Type Foundry)"
+  },
+  {
+    "id": "textures/logam-sikat",
+    "type": "texture",
+    "source": "https://ambientcg.com/view?id=Metal009",
+    "license": "CC0"
+  },
+  {
+    "id": "textures/kayu",
+    "type": "texture",
+    "source": "https://ambientcg.com/view?id=Wood092",
+    "license": "CC0"
+  },
+  {
+    "id": "textures/plester",
+    "type": "texture",
+    "source": "https://ambientcg.com/view?id=Plaster001",
+    "license": "CC0"
+  },
+  {
+    "id": "textures/beton",
+    "type": "texture",
+    "source": "https://ambientcg.com/view?id=Concrete034",
+    "license": "CC0"
+  },
+  {
+    "id": "textures/kain",
+    "type": "texture",
+    "source": "https://ambientcg.com/view?id=Fabric086",
+    "license": "CC0"
+  },
+  {
+    "id": "modern_bathroom",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/modern_bathroom",
+    "license": "CC0"
+  },
+  {
+    "id": "lebombo",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/lebombo",
+    "license": "CC0"
+  },
+  {
+    "id": "brown_photostudio_04",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/brown_photostudio_04",
+    "license": "CC0"
+  },
+  {
+    "id": "kloofendal_48d_partly_cloudy",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "license": "CC0"
+  },
+  {
+    "id": "cannon",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/cannon",
+    "license": "CC0"
+  },
+  {
+    "id": "studio_country_hall",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/studio_country_hall",
+    "license": "CC0"
+  },
+  {
+    "id": "the_sky_is_on_fire",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/the_sky_is_on_fire",
+    "license": "CC0"
+  },
+  {
+    "id": "kloppenheim_02",
+    "type": "hdri",
+    "source": "https://polyhaven.com/a/kloppenheim_02",
+    "license": "CC0"
+  }
+]

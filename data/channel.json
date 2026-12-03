@@ -1,0 +1,55 @@
+{
+  "brand": {
+    "name": "Nama Channel",
+    "email": "",
+    "phone": "",
+    "bio": "Penjelasan cara kerja hal sehari-hari dalam animasi 3D singkat.",
+    "avatar": ""
+  },
+  "accounts": [
+    {
+      "platform": "youtube",
+      "status": "pending",
+      "name": "YouTube",
+      "handle": "",
+      "url": "",
+      "type": "",
+      "login": "",
+      "notes": "",
+      "todo": []
+    },
+    {
+      "platform": "tiktok",
+      "status": "pending",
+      "name": "TikTok",
+      "handle": "",
+      "url": "",
+      "type": "",
+      "login": "",
+      "notes": "",
+      "todo": []
+    },
+    {
+      "platform": "instagram",
+      "status": "pending",
+      "name": "Instagram",
+      "handle": "",
+      "url": "",
+      "type": "",
+      "login": "",
+      "notes": "",
+      "todo": []
+    },
+    {
+      "platform": "facebook",
+      "status": "pending",
+      "name": "Facebook",
+      "handle": "",
+      "url": "",
+      "type": "",
+      "login": "",
+      "notes": "",
+      "todo": []
+    }
+  ]
+}

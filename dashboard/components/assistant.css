@@ -1,0 +1,17 @@
+/* Markdown jawaban Asisten (versi ringkas dari app/docs/doc.css untuk panel sempit). */
+.chat-md { line-height: 1.6; }
+.chat-md > :first-child { margin-top: 0; }
+.chat-md > :last-child { margin-bottom: 0; }
+.chat-md p, .chat-md ul, .chat-md ol, .chat-md pre, .chat-md blockquote, .chat-md table { margin: 0.5rem 0; }
+.chat-md h1, .chat-md h2, .chat-md h3, .chat-md h4 { font-weight: 600; font-size: 1em; margin: 0.8rem 0 0.3rem; }
+.chat-md ul { list-style: disc; padding-left: 1.2rem; }
+.chat-md ol { list-style: decimal; padding-left: 1.2rem; }
+.chat-md li + li { margin-top: 0.15rem; }
+.chat-md strong { font-weight: 600; }
+.chat-md a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.chat-md code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; font-size: 0.88em; overflow-wrap: anywhere; }
+.chat-md pre { background: var(--code-bg); color: #cbd5e1; border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 12px; }
+.chat-md pre code { background: none; border: 0; padding: 0; color: inherit; overflow-wrap: normal; }
+.chat-md blockquote { border-left: 3px solid var(--line); padding-left: 0.7rem; color: var(--muted); }
+.chat-md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 12px; }
+.chat-md th, .chat-md td { border: 1px solid var(--line); padding: 3px 6px; text-align: left; }

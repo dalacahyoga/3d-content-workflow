@@ -1,0 +1,14 @@
+{
+  "name": "mediaworkflow",
+  "private": true,
+  "description": "Template studio video Shorts 'how things work': dashboard + pipeline produksi + animasi 3D Remotion",
+  "scripts": {
+    "setup": "npm --prefix pipeline install && npm --prefix remotion install && npm --prefix dashboard install && npm run model",
+    "dashboard": "npm --prefix dashboard run dev",
+    "studio": "npm --prefix remotion run studio",
+    "previews": "node remotion/src/library/tools/previews.mjs",
+    "cover": "npm --prefix pipeline run cover --",
+    "blender:mcp": "BLENDERMCP_NO_UPDATE_CHECK=1 blender --python pipeline/blender/mcp/addon.py",
+    "model": "test -f pipeline/models/ggml-small.bin || curl -L --fail -o pipeline/models/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin"
+  }
+}

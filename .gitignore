@@ -1,0 +1,29 @@
+# dependensi & build
+node_modules/
+dashboard/.next/
+*.tsbuildinfo
+.cache/
+web/dist/
+web/.terbit/
+
+# rahasia
+.env
+pipeline/.env
+data/rahasia/
+.claude/settings.local.json
+
+# data kerja (dibuat saat dipakai)
+data/chat/
+data/biaya.jsonl
+videos/*
+!videos/.gitkeep
+videos/*/output/
+
+# aset yang dibuat/diunduh ulang
+assets/previews/*
+!assets/previews/.gitkeep
+assets/voice-samples/
+pipeline/models/*
+!pipeline/models/.gitkeep
+
+.DS_Store

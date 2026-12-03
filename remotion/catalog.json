@@ -1,0 +1,47 @@
+{
+  "_note": "Daftar adegan Remotion yang tersedia. Dibaca AI (Visual Director) saat menyusun storyboard. Perbarui setiap kali menambah adegan di remotion/src/scenes.",
+  "compositions": [
+    {
+      "id": "Library",
+      "topic": "Etalase bank aset umum (clean explainer 3D)",
+      "description": "Pratinjau semua aset bank per kategori dengan kamera orbit pelan. Untuk memilih aset, bukan untuk video tayang.",
+      "props": {
+        "section": "people | buildings | road | vehicles | furniture | nature | industry | fx",
+        "mannequin": "true = orang tanpa wajah (putih polos)",
+        "durationSec": "detik"
+      }
+    },
+    {
+      "id": "CityPower",
+      "topic": "Listrik dari tiang ke rumah / kota / jaringan listrik",
+      "description": "Jalan dengan mobil melintas, dua rumah, tiga tiang listrik; kabel menyala dan arus biru mengalir ke rumah saat powerOnAt, gelombang hijau di atap. Contoh adegan dari bank aset; bisa dipakai untuk topik listrik PLN, kabel, jaringan.",
+      "props": {
+        "powerOnAt": "detik relatif awal shot, arus mulai mengalir",
+        "durationSec": "detik"
+      }
+    }
+  ],
+  "reusableParts": [
+    "Cinematic (gaya visual channel)",
+    "CameraRig",
+    "Glow",
+    "IndicatorLight",
+    "Steam",
+    "Ripple",
+    "RoundedBox",
+    "FieldLines (garis medan magnet)",
+    "Embers (bara panas)",
+    "GltfModel (model 3D dari assets/models)",
+    "Asset (bank aset CC0 berpalet seragam: orang beranimasi, rumah, gedung, jalan, tiang & kabel listrik, mobil, perabot & dapur, pohon, konveyor, gir; daftar id di remotion/src/library/manifest.ts; WAJIB usePreloadAssets)",
+    "FlowCable (kabel dengan pulsa arus listrik/data mengalir)",
+    "FlowPipe (pipa bening dengan cairan/gas mengalir)",
+    "Arrow3D (panah 3D yang tumbuh, untuk arah gaya/aliran)",
+    "SignalWaves (gelombang cincin: sinyal, suara, getaran)",
+    "Sparks (percikan listrik)",
+    "Drops (tetesan air)",
+    "HeatWaves (gelombang panas naik)",
+    "Highlight (cincin sorot di lantai untuk komponen yang dibahas)",
+    "Gear (gir berputar, bisa dipasangkan)",
+    "Stage + StandardLights (panggung & lampu standar channel)"
+  ]
+}

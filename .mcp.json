@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.7.0"],
+      "env": { "npm_config_cache": "./.cache/npm" }
+    },
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.3.0"],
+      "env": {
+        "UV_CACHE_DIR": "./.cache/uv",
+        "HOME": "./.cache/blender-mcp-home",
+        "DISABLE_TELEMETRY": "true"
+      }
+    }
+  }
+}
